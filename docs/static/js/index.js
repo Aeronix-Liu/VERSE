@@ -628,14 +628,18 @@
     return '<td class="' + (extraCls || "") + '"><span class="' + cls + '">' + v.toFixed(2) + "</span>" + g + "</td>";
   }
 
+  function benchmarkHeader(rowLabel) {
+    return '<thead><tr><th class="th-left" rowspan="2">' + rowLabel + '</th><th class="group divider" colspan="9">VSI-Bench (video)</th>' +
+      '<th class="group divider" colspan="4">SPAR-Bench (multi-view)</th><th class="divider" rowspan="2">MAZE</th></tr><tr>' +
+      VSI_COLS.map(function (c, i) { return '<th class="' + (i === 0 ? "divider" : "") + '">' + c.replace(" ", "<br>") + "</th>"; }).join("") +
+      SPAR_COLS.map(function (c, i) { return '<th class="' + (i === 0 ? "divider" : "") + '">' + c + "</th>"; }).join("") + "</tr></thead>";
+  }
+
   function buildMainTable() {
     var t = document.getElementById("table-main");
     if (!t) return;
     var rank = rankCols(MAIN_ROWS, 14);
-    var h = '<thead><tr><th class="th-left" rowspan="2">Method</th><th class="group divider" colspan="9">VSI-Bench (video)</th>' +
-      '<th class="group divider" colspan="4">SPAR-Bench (multi-view)</th><th class="divider" rowspan="2">MAZE</th></tr><tr>' +
-      VSI_COLS.map(function (c, i) { return '<th class="' + (i === 0 ? "divider" : "") + '">' + c.replace(" ", "<br>") + "</th>"; }).join("") +
-      SPAR_COLS.map(function (c, i) { return '<th class="' + (i === 0 ? "divider" : "") + '">' + c + "</th>"; }).join("") + "</tr></thead><tbody>";
+    var h = benchmarkHeader("Method") + "<tbody>";
     MAIN_ROWS.forEach(function (row, ri) {
       var ours = row.length > 2;
       var base = ours ? MAIN_ROWS[row[2]][1] : null;
@@ -651,17 +655,17 @@
     var t = document.getElementById("table-ablation");
     if (!t) return;
     var rows = [
-      ["Qwen2.5-VL-7B (untuned base)", [33.68, 43.62, 14.59, 38.64, 33.99, 40.14, 38.43, 27.32, 32.69]],
-      ["VERSE (full framework, w = 0.2)", [40.52, 45.10, 30.14, 54.56, 34.69, 44.37, 44.21, 28.87, 42.23], true],
-      ["(1) w/o self-evolution (reflective SFT only)", [34.93, 43.71, 22.83, 46.47, 30.58, 39.21, 38.67, 23.79, 34.18]],
-      ["(2) w/o ground-truth engine (unverified proposer)", [38.61, 44.71, 27.54, 51.83, 33.08, 42.49, 42.06, 26.02, 41.14]],
-      ["(3) w/o process rewards (outcome-only RL, w = 0)", [38.89, 44.59, 28.19, 52.46, 32.94, 42.36, 42.73, 26.84, 40.97]]
+      ["Qwen2.5-VL-7B (untuned base)", [33.68, 43.62, 14.59, 38.64, 33.99, 40.14, 38.43, 27.32, 32.69, 34.12, 25.57, 30.14, 42.95, 33.50]],
+      ["VERSE (full framework, w = 0.2)", [40.52, 45.10, 30.14, 54.56, 34.69, 44.37, 44.21, 28.87, 42.23, 36.01, 29.00, 32.01, 43.55, 90.80], true],
+      ["(1) w/o self-evolution (reflective SFT only)", [34.93, 43.71, 22.83, 46.47, 30.58, 39.21, 38.67, 23.79, 34.18, 34.53, 26.13, 30.42, 43.14, 40.23]],
+      ["(2) w/o ground-truth engine (unverified proposer)", [35.49, 43.85, 21.07, 44.71, 34.15, 40.36, 38.82, 27.45, 33.51, 35.27, 27.83, 31.49, 43.45, 58.41]],
+      ["(3) w/o process rewards (outcome-only RL, w = 0)", [36.28, 43.73, 24.53, 46.77, 34.05, 41.43, 38.63, 27.81, 33.29, 35.55, 28.53, 31.83, 43.49, 64.83]]
     ];
-    var rank = rankCols(rows, 9);
-    var h = '<thead><tr><th class="th-left">Configuration</th>' + VSI_COLS.map(function (c) { return "<th>" + c.replace(" ", "<br>") + "</th>"; }).join("") + "</tr></thead><tbody>";
+    var rank = rankCols(rows, rows[0][1].length);
+    var h = benchmarkHeader("Configuration") + "<tbody>";
     rows.forEach(function (r, i) {
       h += '<tr class="' + (r[2] ? "ours" : "") + (i === 2 ? " sep" : "") + '"><td>' + esc(r[0]) + "</td>" +
-        r[1].map(function (v, j) { return cell(v, rank[j]); }).join("") + "</tr>";
+        r[1].map(function (v, j) { return cell(v, rank[j], null, j === 0 || j === 9 || j === 13 ? "divider" : ""); }).join("") + "</tr>";
     });
     t.innerHTML = h + "</tbody>";
   }

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=4">
+  <link rel="stylesheet" href="static/css/index.css?v=5">
 </head>
 <body>
 
@@ -456,18 +456,24 @@
 
       <div class="more-body">
         <h3 class="title is-4 subsection-title" id="ablations">Ablations</h3>
-        <div class="content has-text-justified">
+        <div class="content">
           <p>
-            Removing self-evolution drops VSI-Bench by 5.59 points, removing the engine's question certification by 1.91, and
-            removing process rewards (\(w = 0\)) by 1.63. The outcome-only drop looks small in aggregate, but outcome rewards
-            cannot tell faithful drawings from lucky answers. The <a href="#demo-failures">outcome-only failures</a> and the
-            <a href="#analysis">process-level analysis</a> above test this distinction directly.
+            All three ablations reduce overall accuracy on all three benchmarks. MAZE shows the largest differences.
+            The full model scores <b>90.80%</b> on MAZE, compared with <b>40.23%</b> after reflective SFT alone,
+            <b>58.41%</b> without the engine that verifies proposed questions, and <b>64.83%</b> with outcome-only RL.
+          </p>
+          <p>
+            Removing process rewards (\(w = 0\)) costs 4.24 percentage points on VSI-Bench, 0.46 on SPAR-Bench,
+            and 25.97 on MAZE. The <a href="#demo-failures">outcome-only examples</a> show how a solver can reach
+            the correct answer with an invalid path. The <a href="#analysis">process-level analysis</a> measures
+            how closely the solver follows the reference path.
           </p>
         </div>
-        <div class="table-wrap">
-          <table class="result-table" id="table-ablation"></table>
+        <div class="table-wrap" role="region" aria-labelledby="ablations" tabindex="0">
+          <table class="result-table" id="table-ablation" aria-describedby="ablation-caption"></table>
         </div>
-        <p class="table-caption"><b>VSI-Bench ablations on Qwen2.5-VL-7B (%).</b> Identical checkpoint schedules.</p>
+        <p class="table-caption" id="ablation-caption"><b>Table 2. Ablations on Qwen2.5-VL-7B (%).</b>
+          All runs use the same checkpoint schedule. Bold marks the best score in each column and underlining marks the runner-up.</p>
 
         <h3 class="title is-4 subsection-title" id="vilasr">Matched comparison with ViLaSR</h3>
         <div class="content has-text-justified">
@@ -505,7 +511,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="static/js/publication.js"></script>
 <script src="static/js/cases.js?v=4"></script>
-<script src="static/js/index.js?v=4"></script>
+<script src="static/js/index.js?v=5"></script>
 <section class="section" id="citation"><div class="container is-max-desktop">
   <h2 class="title is-3">Citation</h2><pre id="bibtex"></pre>
 </div></section>
